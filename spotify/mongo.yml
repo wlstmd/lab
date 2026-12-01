@@ -31,6 +31,7 @@ spec:
       containers:
         - name: mongo
           image: mongo:7
+          command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
           ports:
             - containerPort: 27017
           volumeMounts:
@@ -51,10 +52,10 @@ spec:
           resources:
             requests:
               cpu: 25m
-              memory: 128Mi
+              memory: 192Mi
             limits:
               cpu: 250m
-              memory: 512Mi
+              memory: 768Mi
       volumes:
         - name: data
           persistentVolumeClaim:
