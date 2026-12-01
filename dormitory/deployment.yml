@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/name: dormitory
     app.kubernetes.io/version: v1
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: dormitory
@@ -17,15 +17,6 @@ spec:
         app.kubernetes.io/name: dormitory
         app.kubernetes.io/version: v1
     spec:
-      affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchLabels:
-                    app: dormitory
-                topologyKey: kubernetes.io/hostname
       imagePullSecrets:
         - name: ghcr-pull
       containers:
