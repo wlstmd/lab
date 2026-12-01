@@ -1,41 +1,171 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: spotify
+  name: spotify-api
   labels:
-    app.kubernetes.io/name: spotify
-    app.kubernetes.io/version: v1
+    app.kubernetes.io/name: spotify-api
 spec:
-  replicas: 2
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
-      app: spotify
+      app: spotify-api
   template:
     metadata:
       labels:
-        app: spotify
-        app.kubernetes.io/name: spotify
-        app.kubernetes.io/version: v1
+        app: spotify-api
+        app.kubernetes.io/name: spotify-api
     spec:
-      affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchLabels:
-                    app: spotify
-                topologyKey: kubernetes.io/hostname
       containers:
-        - name: web
-          image: ghcr.io/wlstmd/spotify:latest
-          imagePullPolicy: IfNotPresent
+        - name: spotify-api
+          image: ghcr.io/pmh-only/lab-spotify:latest
+          imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: 8080
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            failureThreshold: 120
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+          env:
+            - name: MONGO_NO_ADMIN_RIGHTS
+              value: "true"
+            - name: LOG_LEVEL
+              value: warn
+            - name: CLIENT_ENDPOINT
+              value: https://spotify.wlstmd.cloud
+            - name: API_ENDPOINT
+              value: https://spotify.wlstmd.cloud/api
+            - name: TIMEZONE
+              value: Asia/Seoul
+            - name: MONGO_ENDPOINT
+              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+            - name: SPOTIFY_PUBLIC
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-secret
+                  key: SPOTIFY_PUBLIC
+            - name: SPOTIFY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-secret
+                  key: SPOTIFY_SECRET
+          volumeMounts:
+            - mountPath: /home/node
+              name: spotify-pvc
+          resources:
+            requests:
+              cpu: 25m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
+      volumes:
+        - name: spotify-pvc
+          persistentVolumeClaim:
+            claimName: spotify-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spotify-web
+  labels:
+    app.kubernetes.io/name: spotify-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spotify-web
+  template:
+    metadata:
+      labels:
+        app: spotify-web
+        app.kubernetes.io/name: spotify-web
+    spec:
+      containers:
+        - name: spotify-web
+          image: ghcr.io/pmh-only/playstats:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          startupProbe:
+            httpGet:
+              path: /
+              port: 3000
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+          env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: "3000"
+            - name: CLIENT_ENDPOINT
+              value: https://spotify.wlstmd.cloud
+            - name: API_ENDPOINT
+              value: https://spotify.wlstmd.cloud/api
+            - name: TIMEZONE
+              value: Asia/Seoul
+            - name: MONGO_ENDPOINT
+              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+            - name: SPOTIFY_PUBLIC
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-secret
+                  key: SPOTIFY_PUBLIC
+            - name: SPOTIFY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-secret
+                  key: SPOTIFY_SECRET
           resources:
             requests:
               cpu: 10m
-              memory: 32Mi
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spotify-stats-worker
+  labels:
+    app.kubernetes.io/name: spotify-stats-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spotify-stats-worker
+  template:
+    metadata:
+      labels:
+        app: spotify-stats-worker
+        app.kubernetes.io/name: spotify-stats-worker
+    spec:
+      containers:
+        - name: stats-worker
+          image: ghcr.io/pmh-only/playstats:latest
+          imagePullPolicy: Always
+          command: ["node", "./dist/worker.mjs"]
+          env:
+            - name: TIMEZONE
+              value: Asia/Seoul
+            - name: STATS_REFRESH_INTERVAL_MS
+              value: "900000"
+            - name: MONGO_ENDPOINT
+              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
             limits:
               cpu: 100m
-              memory: 128Mi
+              memory: 256Mi

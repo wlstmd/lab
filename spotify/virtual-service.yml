@@ -10,9 +10,19 @@ spec:
   http:
     - match:
         - uri:
+            prefix: /api/
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: spotify-api-service.spotify.svc.cluster.local
+            port:
+              number: 8080
+    - match:
+        - uri:
             prefix: /
       route:
         - destination:
-            host: spotify-service.spotify.svc.cluster.local
+            host: spotify-web-service.spotify.svc.cluster.local
             port:
-              number: 80
+              number: 3000

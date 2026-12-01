@@ -4,7 +4,8 @@ metadata:
   name: spotify
   namespace: argocd
   annotations:
-    argocd-image-updater.argoproj.io/image-list: web=ghcr.io/wlstmd/spotify:latest
+    argocd-image-updater.argoproj.io/image-list: api=ghcr.io/pmh-only/lab-spotify:latest, web=ghcr.io/pmh-only/playstats:latest
+    argocd-image-updater.argoproj.io/api.update-strategy: digest
     argocd-image-updater.argoproj.io/web.update-strategy: digest
     argocd-image-updater.argoproj.io/write-back-method: argocd
 spec:
@@ -20,9 +21,6 @@ spec:
     automated:
       prune: true
       selfHeal: true
-    managedNamespaceMetadata:
-      labels:
-        istio.io/dataplane-mode: ambient
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
