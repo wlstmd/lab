@@ -31,7 +31,7 @@ spec:
       containers:
         - name: mongo
           image: mongo:7
-          command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+          args: ["--wiredTigerCacheSizeGB", "0.25"]
           ports:
             - containerPort: 27017
           volumeMounts:
