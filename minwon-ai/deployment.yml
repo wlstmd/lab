@@ -31,9 +31,14 @@ spec:
           envFrom:
             - secretRef:
                 name: minwon-ai-env
+          env:
+            - name: DATA_DIR
+              value: /data
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: data
+              mountPath: /data
           ports:
             - containerPort: 8080
           startupProbe:
@@ -60,3 +65,6 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: data
+          persistentVolumeClaim:
+            claimName: minwon-ai-data
