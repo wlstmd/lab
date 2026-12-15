@@ -25,7 +25,7 @@ spec:
             - name: EULA
               value: "TRUE"
             - name: TYPE
-              value: PAPER
+              value: VANILLA
             - name: MEMORY
               value: 1536M
           ports:
