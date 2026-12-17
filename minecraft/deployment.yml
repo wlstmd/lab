@@ -28,6 +28,8 @@ spec:
               value: VANILLA
             - name: MEMORY
               value: 1536M
+            - name: SPAWN_PROTECTION
+              value: "0"
           ports:
             - containerPort: 25565
               name: minecraft
