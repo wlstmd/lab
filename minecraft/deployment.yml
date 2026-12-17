@@ -28,8 +28,6 @@ spec:
               value: VANILLA
             - name: MEMORY
               value: 1536M
-            - name: HARDCORE
-              value: "TRUE"
           ports:
             - containerPort: 25565
               name: minecraft
