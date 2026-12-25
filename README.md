@@ -16,7 +16,34 @@ This repository defines many components of the Kubernetes cluster, such as:
 * TLS Certificate Management/Ordering (cert-manager)
 * Observability (Grafana, Prometheus)
 * GitOps Delivery (ArgoCD)
+* Databases (MySQL, PostgreSQL, MongoDB)
+* Secrets (Vault, Vault Secrets Operator)
+* Cluster Backup (Velero)
 * and Actual Service Components.
+
+## Layout
+
+```
+apps/<name>.yml      ArgoCD Application, one per component (Helm chart and manifests together)
+<name>/              Manifests of that component
+  kustomization.yml
+  deployment.yml, service.yml, pvc.yml, virtual-service.yml
+  secret.yml         All Vault-backed secrets of the component
+database/            Shared databases: mysql/, postgres/, mongo/
+```
+
+### Secrets
+
+Values live only in Vault (KV v2, mount `secret`). Each `secret.yml` tells Vault Secrets Operator which path to sync.
+All database passwords are in one path, `secret/database`.
+
+### Adding a database
+
+1. Add `<APP>_PASSWORD` to `secret/database` in Vault.
+2. Add the user and database to `database/<engine>/init.sh`, and the variable to `deployment.yml` next to it.
+   The init script runs only on an empty volume, so also run the same SQL once by hand.
+3. Allow the app's namespace in `database/network-policy.yml`.
+4. Read the password in `<app>/secret.yml` (see `dormitory/secret.yml`).
 
 ## Sync Status
 
@@ -41,11 +68,11 @@ This repository defines many components of the Kubernetes cluster, such as:
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=authentik-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=daily-ai&revision=false&showAppName=true" width="200px" /><br /></td>
+  
+  
+  
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=database&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
@@ -53,14 +80,10 @@ This repository defines many components of the Kubernetes cluster, such as:
   
   
   
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=grafana&revision=false&showAppName=true" width="200px" /><br /></td>
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=istio-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=istio-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=keycap&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
@@ -70,50 +93,38 @@ This repository defines many components of the Kubernetes cluster, such as:
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=minwon-ai&revision=false&showAppName=true" width="200px" /><br /></td>
+  
+  
+  
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=monitoring&revision=false&showAppName=true" width="200px" /><br /></td>
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=monitoring&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=prometheus&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=root&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=spotify&revision=false&showAppName=true" width="200px" /><br /></td>
-  </tr>
   
-  <tr>
+  
+  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=terminal&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=tree&revision=false&showAppName=true" width="200px" /><br /></td>
+  </tr>
   
-  
-  
+  <tr>
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  </tr>
-  
-  <tr>
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault-secrets-operator&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=velero&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=velero-secrets&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   

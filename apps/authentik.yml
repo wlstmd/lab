@@ -4,46 +4,60 @@ metadata:
   name: authentik
   namespace: argocd
   # Namespace intentionally has no istio.io/dataplane-mode=ambient label:
-  # ztunnel resets the bundled Postgres's raw TCP connections intermittently,
+  # ztunnel resets raw TCP Postgres connections intermittently,
   # causing authentik-server to crashloop. Do not re-add it.
 spec:
   project: default
   destination:
     namespace: authentik
     server: https://kubernetes.default.svc
-  source:
-    repoURL: https://charts.goauthentik.io
-    chart: authentik
-    targetRevision: "2026.8.7"
-    helm:
-      releaseName: authentik
-      values: |
-        postgresql:
-          enabled: true
-        server:
-          replicas: 1
-          envFrom:
-            - secretRef:
-                name: authentik-secrets
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-            limits:
-              cpu: 500m
-              memory: 768Mi
-        worker:
-          replicas: 1
-          envFrom:
-            - secretRef:
-                name: authentik-secrets
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-            limits:
-              cpu: 500m
-              memory: 768Mi
+  sources:
+    - repoURL: https://charts.goauthentik.io
+      chart: authentik
+      targetRevision: "2026.8.7"
+      helm:
+        releaseName: authentik
+        values: |
+          postgresql:
+            enabled: false
+          authentik:
+            postgresql:
+              host: postgres-service.database.svc.cluster.local
+          global:
+            env:
+              # Takes precedence over the same key in authentik-secrets.
+              - name: AUTHENTIK_POSTGRESQL__PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: authentik-db
+                    key: AUTHENTIK_PASSWORD
+          server:
+            replicas: 1
+            envFrom:
+              - secretRef:
+                  name: authentik-secrets
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 768Mi
+          worker:
+            replicas: 1
+            envFrom:
+              - secretRef:
+                  name: authentik-secrets
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 768Mi
+    - repoURL: https://github.com/wlstmd/lab.git
+      targetRevision: HEAD
+      path: authentik
   syncPolicy:
     automated:
       prune: true

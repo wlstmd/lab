@@ -11,3 +11,18 @@ spec:
   resources:
     requests:
       storage: 10Gi
+---
+# Old per-app database volume, kept as a rollback copy. Nothing mounts it.
+# Once the shared database is confirmed good, remove this and delete the PVC by hand.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: spotify-mongo-data
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi

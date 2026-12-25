@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: dormitory
 resources:
   - ./deployment.yml
-  - ./mysql.yml
+  - ./pvc.yml
   - ./service.yml
   - ./virtual-service.yml
+  - ./secret.yml

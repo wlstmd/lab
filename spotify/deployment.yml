@@ -43,7 +43,7 @@ spec:
             - name: TIMEZONE
               value: Asia/Seoul
             - name: MONGO_ENDPOINT
-              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+              value: mongodb://mongo-service.database.svc.cluster.local:27017/spotify
             - name: SPOTIFY_PUBLIC
               valueFrom:
                 secretKeyRef:
@@ -114,7 +114,7 @@ spec:
             - name: TIMEZONE
               value: Asia/Seoul
             - name: MONGO_ENDPOINT
-              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+              value: mongodb://mongo-service.database.svc.cluster.local:27017/spotify
             - name: SPOTIFY_PUBLIC
               valueFrom:
                 secretKeyRef:
@@ -161,7 +161,7 @@ spec:
             - name: STATS_REFRESH_INTERVAL_MS
               value: "900000"
             - name: MONGO_ENDPOINT
-              value: mongodb://spotify-mongo-service.spotify.svc.cluster.local:27017/spotify
+              value: mongodb://mongo-service.database.svc.cluster.local:27017/spotify
           resources:
             requests:
               cpu: 10m

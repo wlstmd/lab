@@ -3,5 +3,4 @@ kind: Kustomization
 namespace: authentik
 resources:
   - ./virtual-service.yml
-  - ./vault-auth.yml
-  - ./vault-secret.yml
+  - ./secret.yml

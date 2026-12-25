@@ -2,7 +2,13 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: monitoring
 resources:
+  - ./secret.yml
   - ./virtual-service.yml
-  - ./grafana-dashboard-lab-overview.yml
-  - ./vault-auth.yml
-  - ./vault-secret.yml
+configMapGenerator:
+  - name: grafana-dashboard-lab-overview
+    files:
+      - dashboards/lab-overview.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"

@@ -6,5 +6,4 @@ resources:
   - ./service.yml
   - ./visitor-counter.yml
   - ./virtual-service.yml
-  - ./vault-auth.yml
-  - ./vault-secret.yml
+  - ./secret.yml

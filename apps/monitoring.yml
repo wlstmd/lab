@@ -8,10 +8,63 @@ spec:
   destination:
     namespace: monitoring
     server: https://kubernetes.default.svc
-  source:
-    repoURL: https://github.com/wlstmd/lab.git
-    targetRevision: HEAD
-    path: monitoring
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: prometheus
+      targetRevision: "27.5.1"
+      helm:
+        releaseName: prometheus
+        values: |
+          alertmanager:
+            enabled: false
+          prometheus-pushgateway:
+            enabled: false
+          server:
+            retention: "15d"
+            persistentVolume:
+              enabled: true
+              size: 5Gi
+    - repoURL: https://grafana.github.io/helm-charts
+      chart: grafana
+      targetRevision: "10.5.15"
+      helm:
+        releaseName: grafana
+        values: |
+          persistence:
+            enabled: true
+            size: 1Gi
+          admin:
+            existingSecret: grafana-admin-credentials
+            userKey: admin-user
+            passwordKey: admin-password
+          grafana.ini:
+            users:
+              default_theme: dark
+            auth.anonymous:
+              enabled: true
+              org_name: Main Org.
+              org_role: Viewer
+            dashboards:
+              default_home_dashboard_path: /tmp/dashboards/lab-overview.json
+          sidecar:
+            dashboards:
+              enabled: true
+              label: grafana_dashboard
+              folder: /tmp/dashboards
+          datasources:
+            datasources.yaml:
+              apiVersion: 1
+              datasources:
+                - name: Prometheus
+                  type: prometheus
+                  url: http://prometheus-server.monitoring.svc.cluster.local
+                  access: proxy
+                  isDefault: true
+                  jsonData:
+                    timeInterval: "1m"
+    - repoURL: https://github.com/wlstmd/lab.git
+      targetRevision: HEAD
+      path: monitoring
   syncPolicy:
     automated:
       prune: true

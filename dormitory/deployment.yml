@@ -32,18 +32,18 @@ spec:
             runAsUser: 1000
           env:
             - name: MYSQL_HOST
-              value: dormitory-mysql-service
+              value: mysql-service.database.svc.cluster.local
             - name: MYSQL_PORT
               value: "3306"
             - name: MYSQL_USER
-              value: root
+              value: dormitory
             - name: MYSQL_DATABASE
               value: dormitory
             - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: dormitory-env
-                  key: MYSQL_ROOT_PASSWORD
+                  name: dormitory-db
+                  key: DORMITORY_PASSWORD
             - name: ADMIN_TOKEN
               valueFrom:
                 secretKeyRef:

@@ -1,0 +1,13 @@
+# Old per-app database volume, kept as a rollback copy. Nothing mounts it.
+# Once the shared database is confirmed good, remove this and delete the PVC by hand.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dormitory-mysql-data
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
