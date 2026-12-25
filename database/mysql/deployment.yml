@@ -23,6 +23,7 @@ spec:
       containers:
         - name: mysql
           image: mysql:8.4
+          args: ["--performance-schema=OFF"]
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
