@@ -1,24 +1,21 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: istio-ingress
+  name: gateway
   namespace: argocd
 spec:
   project: default
   destination:
-    namespace: istio-ingress
+    namespace: gateway
     server: https://kubernetes.default.svc
   source:
     repoURL: https://github.com/wlstmd/lab.git
     targetRevision: HEAD
-    path: istio-ingress
+    path: gateway
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-    managedNamespaceMetadata:
-      labels:
-        istio.io/dataplane-mode: ambient
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true

@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: database
   namespace: argocd
-  # Namespace intentionally has no istio.io/dataplane-mode=ambient label:
-  # ztunnel intermittently resets raw TCP database connections. Do not add it.
 spec:
   project: default
   destination:

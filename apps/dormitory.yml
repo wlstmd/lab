@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: dormitory
   namespace: argocd
-  # Namespace intentionally has no istio.io/dataplane-mode=ambient label:
-  # ztunnel resets raw TCP connections (see authentik.yml), and web<->MySQL here is raw TCP too.
   annotations:
     argocd-image-updater.argoproj.io/image-list: web=ghcr.io/wlstmd/dormitory:latest
     argocd-image-updater.argoproj.io/web.update-strategy: digest

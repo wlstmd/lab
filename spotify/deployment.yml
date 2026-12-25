@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: spotify-api
-  labels:
-    app.kubernetes.io/name: spotify-api
 spec:
   replicas: 1
   strategy:
@@ -15,7 +13,6 @@ spec:
     metadata:
       labels:
         app: spotify-api
-        app.kubernetes.io/name: spotify-api
     spec:
       containers:
         - name: spotify-api
@@ -73,8 +70,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: spotify-web
-  labels:
-    app.kubernetes.io/name: spotify-web
 spec:
   replicas: 1
   selector:
@@ -84,7 +79,6 @@ spec:
     metadata:
       labels:
         app: spotify-web
-        app.kubernetes.io/name: spotify-web
     spec:
       containers:
         - name: spotify-web
@@ -137,8 +131,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: spotify-stats-worker
-  labels:
-    app.kubernetes.io/name: spotify-stats-worker
 spec:
   replicas: 1
   selector:
@@ -148,7 +140,6 @@ spec:
     metadata:
       labels:
         app: spotify-stats-worker
-        app.kubernetes.io/name: spotify-stats-worker
     spec:
       containers:
         - name: stats-worker

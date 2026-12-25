@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mysql
-  labels:
-    app.kubernetes.io/name: mysql
 spec:
   replicas: 1
   strategy:
@@ -15,7 +13,6 @@ spec:
     metadata:
       labels:
         app: mysql
-        app.kubernetes.io/name: mysql
     spec:
       containers:
         - name: mysql

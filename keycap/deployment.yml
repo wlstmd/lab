@@ -2,9 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: keycap
-  labels:
-    app.kubernetes.io/name: keycap
-    app.kubernetes.io/version: v1
 spec:
   replicas: 1
   selector:
@@ -14,8 +11,6 @@ spec:
     metadata:
       labels:
         app: keycap
-        app.kubernetes.io/name: keycap
-        app.kubernetes.io/version: v1
     spec:
       containers:
         - name: web

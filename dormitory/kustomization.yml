@@ -5,5 +5,5 @@ resources:
   - ./deployment.yml
   - ./pvc.yml
   - ./service.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
   - ./secret.yml

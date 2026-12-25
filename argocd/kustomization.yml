@@ -5,5 +5,5 @@ resources:
   - ./namespace.yml
   - ./project.yml
   - ./repository.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
   - ./image-updater.yml

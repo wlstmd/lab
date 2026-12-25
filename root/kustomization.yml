@@ -4,7 +4,7 @@ namespace: root
 resources:
   - ./deployment.yml
   - ./service.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
 images:
   - name: ghcr.io/wlstmd/home
     newTag: latest

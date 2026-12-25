@@ -4,4 +4,4 @@ namespace: terminal
 resources:
   - ./deployment.yml
   - ./service.yml
-  - ./virtual-service.yml
+  - ./ingress.yml

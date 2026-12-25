@@ -3,9 +3,6 @@ kind: Application
 metadata:
   name: authentik
   namespace: argocd
-  # Namespace intentionally has no istio.io/dataplane-mode=ambient label:
-  # ztunnel resets raw TCP Postgres connections intermittently,
-  # causing authentik-server to crashloop. Do not re-add it.
 spec:
   project: default
   destination:

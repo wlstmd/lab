@@ -2,9 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: dormitory
-  labels:
-    app.kubernetes.io/name: dormitory
-    app.kubernetes.io/version: v1
 spec:
   replicas: 1
   selector:
@@ -14,8 +11,6 @@ spec:
     metadata:
       labels:
         app: dormitory
-        app.kubernetes.io/name: dormitory
-        app.kubernetes.io/version: v1
     spec:
       imagePullSecrets:
         - name: ghcr-pull

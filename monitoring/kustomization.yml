@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - ./secret.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
 configMapGenerator:
   - name: grafana-dashboard-lab-overview
     files:

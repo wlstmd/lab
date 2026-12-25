@@ -5,7 +5,7 @@ resources:
   - ./rbac.yml
   - ./deployment.yml
   - ./service.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
 images:
   - name: ghcr.io/pmh-only/kube-universe
     newTag: latest

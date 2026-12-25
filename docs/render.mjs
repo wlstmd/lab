@@ -1,28 +1,23 @@
 import fs from 'node:fs/promises'
-import process from 'node:process'
-import path from 'node:path'
 
-const apiURL = 'https://argo.wlstmd.cloud/api/v1/applications?fields=items.metadata.name'
+const COLUMNS = 4
+const badge = (name) =>
+  `    <td><img src="https://argo.wlstmd.cloud/api/badge?name=${name}&revision=false&showAppName=true" width="200px" /></td>`
 
-const appNames = await fetch(apiURL)
-  .then((res) => res.json())
-  .then((res) => res.items.map((v) => v.metadata.name))
+const names = (await fs.readdir('apps'))
+  .filter((file) => file.endsWith('.yml'))
+  .map((file) => file.slice(0, -'.yml'.length))
+  .sort()
 
-const cwd = process.cwd()
-const docsPath = path.join(cwd, 'README.md')
-const docs = await fs.readFile(docsPath, 'utf-8')
+const rows = []
+for (let i = 0; i < names.length; i += COLUMNS) {
+  rows.push(['  <tr>', ...names.slice(i, i + COLUMNS).map(badge), '  </tr>'].join('\n'))
+}
 
-await fs.writeFile(docsPath, docs
-  .replaceAll(
-    /<!-- ?SYNC_TABLE_START ?-->[\s\S]*<!-- ?SYNC_TABLE_END ?-->/gm,
-    `<!-- SYNC_TABLE_START -->
+const table = `<!-- SYNC_TABLE_START -->\n\n<table>\n${rows.join('\n')}\n</table>\n\n<!-- SYNC_TABLE_END -->`
+const readme = await fs.readFile('README.md', 'utf-8')
 
-<table>
-  ${appNames.map((v, i) => `
-  ${i % 4 === 0 ? '<tr>' : ''}
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=${v}&revision=false&showAppName=true" width="200px" /><br /></td>
-  ${i % 4 === 3 ? '</tr>' : ''}
-  `).join('')}
-</table>
-
-<!-- SYNC_TABLE_END -->`))
+await fs.writeFile(
+  'README.md',
+  readme.replace(/<!-- SYNC_TABLE_START -->[\s\S]*<!-- SYNC_TABLE_END -->/, () => table),
+)

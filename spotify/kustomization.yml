@@ -6,4 +6,4 @@ resources:
   - ./pvc.yml
   - ./deployment.yml
   - ./service.yml
-  - ./virtual-service.yml
+  - ./ingress.yml
