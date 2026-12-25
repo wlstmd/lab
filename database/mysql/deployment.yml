@@ -13,6 +13,12 @@ spec:
     metadata:
       labels:
         app: mysql
+      annotations:
+        # Velero runs the dump, then uploads the backup volume.
+        pre.hook.backup.velero.io/container: mysql
+        pre.hook.backup.velero.io/command: '["sh", "-c", "MYSQL_PWD=\"$MYSQL_ROOT_PASSWORD\" mysqldump -uroot --all-databases --single-transaction --routines --events --triggers > /backup/mysql.sql"]'
+        pre.hook.backup.velero.io/timeout: 10m
+        backup.velero.io/backup-volumes: backup
     spec:
       containers:
         - name: mysql
@@ -31,6 +37,8 @@ spec:
           ports:
             - containerPort: 3306
           volumeMounts:
+            - name: backup
+              mountPath: /backup
             - name: data
               mountPath: /var/lib/mysql
             - name: init
@@ -57,6 +65,8 @@ spec:
               cpu: 500m
               memory: 512Mi
       volumes:
+        - name: backup
+          emptyDir: {}
         - name: data
           persistentVolumeClaim:
             claimName: mysql-pvc

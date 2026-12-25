@@ -18,7 +18,7 @@ Image Updater tracks the container images and rolls out new digests.
 * Secrets: HashiCorp Vault and Vault Secrets Operator
 * Single sign-on: authentik
 * Monitoring: Grafana and Prometheus
-* Cluster backups: Velero
+* Daily backups of the cluster and database dumps: Velero
 
 ## Sync Status
 

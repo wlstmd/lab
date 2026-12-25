@@ -13,6 +13,12 @@ spec:
     metadata:
       labels:
         app: postgres
+      annotations:
+        # Velero runs the dump, then uploads the backup volume.
+        pre.hook.backup.velero.io/container: postgres
+        pre.hook.backup.velero.io/command: '["sh", "-c", "pg_dumpall -U postgres -f /backup/postgres.sql"]'
+        pre.hook.backup.velero.io/timeout: 10m
+        backup.velero.io/backup-volumes: backup
     spec:
       containers:
         - name: postgres
@@ -33,6 +39,8 @@ spec:
           ports:
             - containerPort: 5432
           volumeMounts:
+            - name: backup
+              mountPath: /backup
             - name: data
               mountPath: /var/lib/postgresql/data
             - name: init
@@ -59,6 +67,8 @@ spec:
               cpu: 500m
               memory: 512Mi
       volumes:
+        - name: backup
+          emptyDir: {}
         - name: data
           persistentVolumeClaim:
             claimName: postgres-pvc

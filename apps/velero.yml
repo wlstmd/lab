@@ -34,6 +34,7 @@ spec:
                   s3Url: https://nrzrlubpca4y.compat.objectstorage.ap-tokyo-1.oraclecloud.com
                   checksumAlgorithm: ""
             uploaderType: kopia
+          snapshotsEnabled: false
           deployNodeAgent: true
           nodeAgent:
             podVolumePath: /var/lib/kubelet/pods

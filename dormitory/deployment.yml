@@ -42,7 +42,7 @@ spec:
             - name: ADMIN_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: dormitory-env
+                  name: dormitory-secret
                   key: ADMIN_TOKEN
           ports:
             - containerPort: 8080

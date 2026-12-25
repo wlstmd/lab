@@ -13,6 +13,12 @@ spec:
     metadata:
       labels:
         app: mongo
+      annotations:
+        # Velero runs the dump, then uploads the backup volume.
+        pre.hook.backup.velero.io/container: mongo
+        pre.hook.backup.velero.io/command: '["sh", "-c", "mongodump --quiet --archive=/backup/mongo.archive"]'
+        pre.hook.backup.velero.io/timeout: 10m
+        backup.velero.io/backup-volumes: backup
     spec:
       containers:
         - name: mongo
@@ -21,6 +27,8 @@ spec:
           ports:
             - containerPort: 27017
           volumeMounts:
+            - name: backup
+              mountPath: /backup
             - name: data
               mountPath: /data/db
           readinessProbe:
@@ -43,6 +51,8 @@ spec:
               cpu: 250m
               memory: 768Mi
       volumes:
+        - name: backup
+          emptyDir: {}
         - name: data
           persistentVolumeClaim:
             claimName: mongo-pvc
