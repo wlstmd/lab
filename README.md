@@ -68,11 +68,11 @@ All database passwords are in one path, `secret/database`.
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=authentik-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=daily-ai&revision=false&showAppName=true" width="200px" /><br /></td>
+  
+  
+  
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=database&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
@@ -80,14 +80,10 @@ All database passwords are in one path, `secret/database`.
   
   
   
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=grafana&revision=false&showAppName=true" width="200px" /><br /></td>
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=istio-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=istio-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=keycap&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
@@ -97,50 +93,38 @@ All database passwords are in one path, `secret/database`.
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=minwon-ai&revision=false&showAppName=true" width="200px" /><br /></td>
+  
+  
+  
+  <td><img src="https://argo.wlstmd.cloud/api/badge?name=monitoring&revision=false&showAppName=true" width="200px" /><br /></td>
   </tr>
   
   <tr>
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=monitoring&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=prometheus&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=root&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=spotify&revision=false&showAppName=true" width="200px" /><br /></td>
-  </tr>
   
-  <tr>
+  
+  
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=terminal&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=tree&revision=false&showAppName=true" width="200px" /><br /></td>
+  </tr>
   
-  
-  
+  <tr>
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault-ingress&revision=false&showAppName=true" width="200px" /><br /></td>
-  </tr>
-  
-  <tr>
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=vault-secrets-operator&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
   <td><img src="https://argo.wlstmd.cloud/api/badge?name=velero&revision=false&showAppName=true" width="200px" /><br /></td>
-  
-  
-  
-  <td><img src="https://argo.wlstmd.cloud/api/badge?name=velero-secrets&revision=false&showAppName=true" width="200px" /><br /></td>
   
   
   
