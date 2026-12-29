@@ -35,6 +35,11 @@ spec:
                 secretKeyRef:
                   name: database-secret
                   key: DORMITORY_PASSWORD
+            - name: KEYCAP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: KEYCAP_PASSWORD
           ports:
             - containerPort: 3306
           volumeMounts:

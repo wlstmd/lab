@@ -16,15 +16,45 @@ spec:
         - name: web
           image: ghcr.io/wlstmd/keycap:latest
           imagePullPolicy: Always
-          envFrom:
-            - secretRef:
-                name: keycap-env
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          env:
+            - name: MYSQL_HOST
+              value: mysql-service.database.svc.cluster.local
+            - name: MYSQL_USER
+              value: keycap
+            - name: MYSQL_DATABASE
+              value: keycap
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycap-db
+                  key: KEYCAP_PASSWORD
           ports:
             - containerPort: 80
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            failureThreshold: 12
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
           resources:
             requests:
               cpu: 10m
-              memory: 32Mi
+              memory: 64Mi
             limits:
-              cpu: 100m
-              memory: 128Mi
+              cpu: 200m
+              memory: 256Mi

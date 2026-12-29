@@ -14,6 +14,9 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: dormitory
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: keycap
       ports:
         - port: 3306
 ---
